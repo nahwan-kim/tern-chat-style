@@ -1,0 +1,15 @@
+/* Korean bold in agent chats.
+   Chats draw prose in `--sans` (Geist first), which has no Korean glyphs; Korean fell back to a system
+   face that stayed at its regular weight, so bold text and headings in Korean looked plain. Naming
+   Apple SD Gothic Neo right after Geist lets Korean take its SemiBold and Bold cuts at the weights Tern
+   already sets (600 for bold and headings). Set on surface regions only, so the rest of the window keeps
+   Tern's stack; the chat skins read `var(--sans)`, so every skin gets it. */
+.sf-region {
+	--sans: 'Geist', 'Apple SD Gothic Neo', -apple-system, 'SF Pro Text', system-ui, sans-serif;
+}
+
+/* With Markdown colors set to Theme, bold takes a lighter shade of the theme's heading color, so it
+   stands out from body text without reading as a heading or a warning, in whatever theme is chosen. */
+.sf-md-theme .sf-md .md :is(strong, b) {
+	color: color-mix(in oklab, var(--omp-mdHeading, var(--accent)) 60%, var(--t1));
+}

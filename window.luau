@@ -1,0 +1,2 @@
+--!strict
+-- Tern requires a window or host entry; the plugin is its manifest `styles` (chat.css) alone.

@@ -1,0 +1,8 @@
+schema = 1
+id = "chat-style"
+name = "Chat Style"
+version = "0.1.0"
+description = "Agent chats: Korean bold text and headings in a real bold face, and bold text in a lighter shade of the theme heading color."
+icon = "palette"
+styles = ["chat.css"]
+window = "window.luau"
