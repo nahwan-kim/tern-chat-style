@@ -37,9 +37,11 @@ Geist has no Korean glyphs. The default fallback can leave Korean headings and b
 
 In Theme mode, bold text in **any language** mixes the theme's heading and body colors. The exact shade depends on your theme.
 
+omp's yes/no card questions also get shorter cards, because Tern's 400px minimum pushed the answer buttons out of small windows and phone screens. Cards are smallest in windows up to 960px wide or 760px tall, and a question that is still too long scrolls.
+
 ## Limitations
 
-This targets macOS desktop surfaces, not terminal grid text. The phone apps do not load desktop plugins. [window.luau](window.luau) is the entry point Tern requires; all styling lives in CSS.
+This targets agent chat surfaces, not terminal grid text. A phone gets these styles from the computer it is connected to, so install the plugin on every computer you connect to. The font rule needs Apple SD Gothic Neo on the device that draws the chat. [window.luau](window.luau) is the entry point Tern requires; all styling lives in CSS.
 
 ## License
 

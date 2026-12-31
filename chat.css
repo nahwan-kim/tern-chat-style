@@ -13,3 +13,58 @@
 .sf-md-theme .sf-md .md :is(strong, b) {
 	color: color-mix(in oklab, var(--omp-mdHeading, var(--accent)) 60%, var(--t1));
 }
+
+/* omp's yes/no card questions in small windows and on phones.
+   Tern keeps a card at least 400px tall and cuts the question box off at 60% of the window without
+   scrolling, so the answer buttons ended up out of reach. Cards now shrink to 200px, or to 110px with
+   smaller text and buttons on phones, unfolded foldables and low windows, so the transcript above stays
+   readable. Whatever still doesn't fit scrolls. Cards with a picture keep Tern's own sizing.
+   Tern's @media takes no comma list, hence one block per condition. */
+.sf-region.sf-dock {
+	--deck-h: 200px;
+	--deck-pad: 36px 26px;
+	--deck-title: 26px;
+	--deck-btn: 54px;
+}
+@media (max-width: 960px) {
+	.sf-region.sf-dock {
+		--deck-h: 110px;
+		--deck-pad: 14px 18px;
+		--deck-title: 18px;
+		--deck-btn: 44px;
+	}
+}
+@media (max-height: 760px) {
+	.sf-region.sf-dock {
+		--deck-h: 110px;
+		--deck-pad: 14px 18px;
+		--deck-title: 18px;
+		--deck-btn: 44px;
+	}
+}
+.sf-region.sf-dock .sf-col[data-role='omp.editor.ask']:has([data-role='omp.swipe.deck']) {
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+}
+.sf-region.sf-dock
+	.sf-col[data-role='omp.swipe.deck']:not(
+		:has(> [data-role='omp.swipe.card'] > [data-role='omp.swipe.media'])
+	) {
+	grid-template-rows: minmax(var(--deck-h), auto);
+}
+.sf-region.sf-dock
+	.sf-col[data-role='omp.swipe.deck']
+	> .sf-col:not(:has(> [data-role='omp.swipe.media']))
+	> .sf-col[data-role='omp.swipe.copy'] {
+	padding: var(--deck-pad);
+	> .sf-text[data-role='omp.swipe.title'] {
+		font-size: var(--deck-title);
+	}
+}
+.sf-region.sf-dock .sf-col[data-role='omp.editor.ask'] .sf-row[data-role='omp.swipe.buttons'] {
+	padding: 0;
+	> :is(.sf-row, .sf-button)[data-role='omp.btn'] {
+		width: var(--deck-btn);
+		height: var(--deck-btn);
+	}
+}
