@@ -39,6 +39,8 @@ In Theme mode, bold text in **any language** mixes the theme's heading and body 
 
 omp's yes/no card questions also get shorter cards, because Tern's 400px minimum pushed the answer buttons out of small windows and phone screens. Cards are smallest in windows up to 960px wide or 760px tall, and a question that is still too long scrolls.
 
+omp's question forms take at most 40% of the window height (up to 60% in low windows), so you can read and scroll the chat behind them. The questions scroll inside the form, and **Cancel** and **Submit** stay visible on phones too.
+
 ## Limitations
 
 This targets agent chat surfaces, not terminal grid text. A phone gets these styles from the computer it is connected to, so install the plugin on every computer you connect to. The font rule needs Apple SD Gothic Neo on the device that draws the chat. [window.luau](window.luau) is the entry point Tern requires; all styling lives in CSS.

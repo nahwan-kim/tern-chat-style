@@ -68,3 +68,25 @@
 		height: var(--deck-btn);
 	}
 }
+
+/* omp's question forms (HTML forms: several questions in one card).
+   Tern gives these no height limit and no Hide button, so a long form covered the chat it asks about, and
+   on phones its Submit button fell off the screen. The form now takes at most 40% of the window
+   (in low windows 260px, but never over 60%); its questions scroll and the buttons stay put. */
+.sf-region.sf-dock .sf-col[data-role='omp.ask.card'] {
+	max-height: min(max(40vh, 260px), 60vh);
+	> * {
+		flex-shrink: 0;
+	}
+	> .sf-col[data-role='omp.ask.card.body'] {
+		flex: 0 1 auto;
+		min-height: 0;
+		margin: 0 calc(0px - var(--ask-x)) -14px;
+		padding: 0 var(--ask-x) 14px;
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+		> * {
+			flex-shrink: 0;
+		}
+	}
+}
